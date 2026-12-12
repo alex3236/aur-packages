@@ -55,7 +55,7 @@ jobs:
           # Expand ${source[@]} the way makepkg would, from a copy of the PKGBUILD
           # with the candidate version substituted. This handles any derivation,
           # not just a literal ${pkgver}: e.g. zed-i18n maps pkgver 1.22.0+i18n.1
-          # to the tag v1.22.0-i18n.1, and pineapple appends a -freeware suffix.
+          # to the tag v1.22.0-i18n.1.
           tmp=$(mktemp)
           sed "s/^pkgver=.*/pkgver=$NEWVER/" PKGBUILD > "$tmp"
           URLS=$(bash -c 'source "$1"; printf "%s\n" "${source[@]}"' bash "$tmp" 2>/dev/null |
